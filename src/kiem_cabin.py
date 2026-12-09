@@ -411,7 +411,26 @@ def todo7_bai4_pose(L):
     - dưới 6 điểm Visible mà scope khác UNCERTAIN_SCOPE (khi còn mốc đầu 1–5);
     - L/R theo ảnh: x(7) < x(6) và x(13) < x(12). KHÔNG kiểm cổ tay: khoanh tay là hợp lệ.
     """
-    pass
+    ten = L["ten_lop"]
+    for img, anns in L["anh"].items():
+        for a in anns:
+            if ten[a["category_id"]] != "person":
+                continue
+            vt, pts = f"ann={a['id']}", L["pose"].get(a["id"])
+            if not pts:
+                flag("oms", img, vt, "thieu_pose", "cao", "Bài 4", "person không có skeleton")
+                continue
+            oo = sorted(p for p, r in pts.items() if r["occluded"] == "1" and r["outside"] == "1")
+            if oo:
+                flag("oms", img, vt, "pose_occ_out", "cao", "Bài 4", f"điểm {oo} vừa Occluded vừa Outside")
+            vis = sum(r["occluded"] == "0" and r["outside"] == "0" for r in pts.values())
+            scope = {r["scope"] for r in pts.values()}
+            if vis < NGUONG_POSE_VISIBLE and "UNCERTAIN_SCOPE" not in scope and any(p in pts for p in MOC_DAU):
+                flag("oms", img, vt, "pose_thieu_scope", "cao", "Bài 4", f"chỉ {vis} điểm Visible, scope trống")
+            for l, r in ((7, 6), (13, 12)):
+                if l in pts and r in pts and pts[l]["x"] != "" and pts[r]["x"] != "" \
+                        and not float(pts[l]["x"]) < float(pts[r]["x"]):
+                    flag("oms", img, vt, "pose_dao_lr", "cao", "Bài 4", f"x({l}) >= x({r}): L/R đảo theo ảnh")
 
 # =====================================================================
 # TUỲ CHỌN (+)
