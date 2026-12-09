@@ -1,81 +1,68 @@
-# Quy tắc nhờ AI viết: danh tính nâng cao (Ô 2 · hồ sơ)
+# Quy tắc nhờ AI viết: TODO-5 (Bài 3, cấu trúc 50 điểm) · Nhom16
 
-Nhóm 16 · lô CAB-B01 · Người làm: Thanh Tân · Trợ lý AI: Claude (Claude Code)
+Người phụ trách: Dương Trí Dũng. Trợ lý AI: Claude Code. Hàm: `todo5_bai3_cau_truc` trong `src/kiem_cabin.py`.
+Không dán ảnh mặt hay video vào AI; chỉ dùng tên cột và tọa độ giả.
 
-Quy tắc nằm ở `tuychon_danh_tinh_nang_cao` trong `src/kiem_cabin.py`, kèm sửa nhỏ ở `hoso_danh_tinh_co_ban`.
-Ca thử nằm ở `tests/test_danh_tinh_nang_cao.py`, chạy bằng `python tests/test_danh_tinh_nang_cao.py`.
+## 1. Prompt (4 phần)
 
-Lý do chọn quy tắc này: khi đọc tay cột `ghi_chu` và tên file của lô CAB-B01, nhóm thấy checker cơ bản bỏ lọt 3 lỗi
-(`cab_2078.mp4`, `cab_2276.mp4`, `tran.thi.binh_dms03.mp4`) và cờ nhầm 1 ca (`cab_2019.mp4`, "GPS tắt khi thu").
+**Dữ liệu vào.** `dms/face_points.csv`, cột `clip, frame, group, skeleton, point_id, x, y, occluded, outside`.
+Nạp sẵn trong `L["diem"][(clip, frame)]` là list các dòng của frame đó. 50 điểm mỗi frame, 30 fps.
+`SKELETON` trong `src/cabin_chuan.py` cho dải `point_id` của từng skeleton.
 
-## 1. Prompt đã gửi
+**Quy tắc (chép từ guideline, không để AI đoán).** Với mỗi (clip, frame):
+- `trung_point_id`: một `point_id` xuất hiện nhiều hơn 1 dòng;
+- `thieu_skeleton`: mọi điểm của một skeleton không có dòng nào;
+- `occ_va_out`: một điểm có `occluded=1` và `outside=1`;
+- `dao_trai_phai`: trái/phải TÍNH THEO ẢNH. x trung bình của mattrai (14–21) phải nhỏ hơn matphai (22–29);
+  longmaytrai (0–4) nhỏ hơn longmayphai (5–9). Ngược lại là lỗi.
+Gộp frame liền nhau bằng `gop_frame()` để báo theo đoạn.
 
-Chỉ gửi tên cột và dòng mẫu đã giả danh hoá. Không gửi ảnh, video hay dữ liệu người thật.
+**Kết quả ra.** Gọi `flag("dms", clip, "a-b", quy_tac, "cao", "Bài 3", chi_tiet)`, ghi vào
+`ket-qua/report_CAB-B01.csv` với cột `phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet`. Mã quy tắc đúng bảng `docs/ma-quy-tac.md`.
 
-> **Dữ liệu vào.** Tệp `hoso/manifest.csv`, đọc sẵn thành `L["manifest"]` (list dict). Cột dùng: `file` (tên file clip/ảnh),
-> `ghi_chu` (chuỗi tự do, có thể trống). Ví dụ đã giả danh hoá:
-> `cab_x001.mp4,P001,DMS-01,guong,ngay,real,C001,"bãi thử 10.7712, 106.6981"` và `pham.van.minh_dms01.mp4,...,` .
-> Báo cờ bằng hàm có sẵn `flag(phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet)`.
->
-> **Quy tắc (theo guideline Ô 2 · Day23, không tự đoán thêm).**
-> 1. Tên người trong tên file dạng chữ thường hoặc nối bằng dấu chấm, bắt đầu bằng một họ phổ biến
->    (nguyen, tran, le, pham, hoang, huynh, phan, vu, vo, dang, bui, do, ho, ngo, duong, ly, …), ví dụ `tran.thi.binh_dms03.mp4`
->    -> `danh_tinh_ten_nang_cao`, `vi_tri="file"`. Dạng `Ho_Ten` viết hoa checker cơ bản đã bắt, không báo lại.
-> 2. Cặp toạ độ thập phân (vĩ độ, kinh độ; ít nhất 3 chữ số sau dấu chấm) trong `ghi_chu` mà không có chữ GPS
->    -> `danh_tinh_gps_nang_cao`, `vi_tri="ghi_chu"`.
-> 3. Biển số xe Việt Nam kiểu `30A-512.34` hoặc `29A1-23456` -> `danh_tinh_bien_so`, `vi_tri="ghi_chu"`.
-> 4. Không cờ "GPS tắt" hay chữ GPS đứng một mình: không có toạ độ thì không lộ vị trí. Sửa checker cơ bản để chữ GPS chỉ bị cờ khi đi kèm toạ độ.
->
-> **Kết quả ra.** Thêm dòng vào `ket-qua/report_CAB-B01.csv` với cột `phan, doi_tuong, vi_tri, quy_tac, muc, bai, chi_tiet`;
-> `phan="hoso"`, `doi_tuong` = tên file, `muc="cao"`, `bai="Ô 2"`.
->
-> **Ràng buộc.** Chỉ thư viện chuẩn (`re`); dưới 15 dòng cho thân quy tắc; không đọc ảnh/video;
-> viết kèm 5 dòng sai cố ý và 5 dòng đúng để thử.
+**Ràng buộc.** Chỉ thư viện chuẩn (`math`, `collections`, `csv`); không đọc ảnh/video; chỉ sửa trong hàm này;
+không đổi `main()` và `nap_lo()`.
 
-## 2. Bộ thử
+## 2. Thử trước khi tin
 
-### 5 dòng SAI cố ý (phải ra đủ 5 cờ)
+Chạy: `python ket-qua/thu_todo5.py` (dựng một frame 50 điểm hợp lệ rồi sửa từng chỗ, gọi thẳng `todo5_bai3_cau_truc`).
 
-| # | file | ghi_chu | Cờ mong đợi |
-|---|---|---|---|
-| S1 | `pham.van.minh_dms01.mp4` | | `danh_tinh_ten_nang_cao` |
-| S2 | `cab_x002.mp4` | `bãi thử 10.7712, 106.6981` | `danh_tinh_gps_nang_cao` |
-| S3 | `cab_x003.mp4` | `toạ độ -33.8688,151.2093` | `danh_tinh_gps_nang_cao` |
-| S4 | `cab_x004.mp4` | `xe 51G-123.45 đỗ sân sau` | `danh_tinh_bien_so` |
-| S5 | `cab_x005.mp4` | `biển 29A1-23456` | `danh_tinh_bien_so` |
+### 5 ca SAI cố ý, kỳ vọng đủ 5 cờ
 
-### 5 dòng ĐÚNG (phải ra 0 cờ, ở cả checker cơ bản và nâng cao)
+| Ca | Cách làm sai | Cờ script ra |
+|---|---|---|
+| S1 | thêm dòng thứ hai cho Point ID 20 | `trung_point_id` (1) |
+| S2 | xóa mọi điểm của skeleton `songmui` | `thieu_skeleton` (1) |
+| S3 | điểm 33 có `occluded=1` và `outside=1` | `occ_va_out` (1) |
+| S4 | lật x của mattrai/matphai (mắt trái nằm bên phải ảnh) | `dao_trai_phai` (1) |
+| S5 | lật x của longmaytrai/longmayphai | `dao_trai_phai` (1) |
 
-| # | file | ghi_chu | Vì sao dễ cờ nhầm |
-|---|---|---|---|
-| D1 | `cab_y001.mp4` | `GPS tắt khi thu` | có chữ GPS nhưng không có toạ độ |
-| D2 | `cab_y002.mp4` | `tốc độ 12.5 km/h, nhiệt độ 31.2` | số thập phân có dấu phẩy, nhưng chỉ 1 chữ số lẻ |
-| D3 | `cab_y003.mp4` | `đã đồng ý miệng` | ghi chú chữ thường |
-| D4 | `hoang_hon_dms04.mp4` | `quay lúc hoàng hôn` | "hoang" trùng họ Hoàng |
-| D5 | `cab_y005.mp4` | `phiên bản v2.10.3, ca 2026-12-01` | số có dấu chấm và gạch ngang |
+Kết quả: **5/5 ca ra đúng 1 cờ, đúng mã.**
 
-## 3. Kết quả thử
+### 5 ca ĐÚNG, kỳ vọng 0 cờ
 
-| Lần | Bộ SAI (cần 5/5) | Bộ ĐÚNG (cần 0 cờ) | Ghi chú |
-|---|---|---|---|
-| 1 (code AI viết lần đầu) | 5/5 | **1 cờ nhầm** ở D4 | regex tên `họ[._]chữ[._]chữ` khớp `hoang_hon_dms04` (hoang + hon + dms) |
-| 2 (sau khi sửa) | 5/5 | 0 cờ | thêm `(?=[._-])`: chữ thứ ba phải toàn chữ cái và theo sau là dấu ngăn cách |
+| Ca | Tình huống hợp lệ | Cờ script ra |
+|---|---|---|
+| D1 | frame chuẩn, 50 điểm | 0 |
+| D2 | điểm 33 chỉ `occluded=1` | 0 |
+| D3 | điểm 33 chỉ `outside=1`, x/y rỗng | 0 |
+| D4 | `songmui` thiếu 2/4 điểm (chưa mất cả skeleton) | 0 |
+| D5 | mắt phải sát mắt trái nhưng đúng thứ tự trái < phải | 0 |
 
-### Chỗ phải sửa code AI viết
-1. **Regex tên khớp nhầm từ thường** (D4): bản đầu chấp nhận `dms04` là chữ thứ ba của tên. Sửa bằng lookahead `(?=[._-])`, nên `tran.thi.binh_dms03` vẫn bắt được còn `hoang_hon_dms04` thì không.
-2. **Checker cơ bản cờ "GPS tắt"**: regex cũ `...|GPS|gps` bắt mọi ghi chú có chữ GPS. Đổi thành: chữ GPS chỉ bị cờ khi `ghi_chu` có cặp toạ độ (dùng chung `RE_TOA_DO`).
-3. **Tránh báo trùng với checker cơ bản** (yêu cầu có sẵn trong prompt, đã kiểm lại): `Nguyen_Van_An_ngap.mp4` và `cab_2252.mp4` (có chữ GPS kèm toạ độ) chỉ nhận cờ `danh_tinh` của checker cơ bản, không nhận thêm cờ nâng cao.
+Kết quả: **5/5 ca ra 0 cờ.**
 
-### Kết quả trên dữ liệu thật của bài
-- **Lô luyện CAB-L01** (`cham_report.py`): cờ nhầm `CAB-L01-032` ("GPS tắt") biến mất. Precision bắt buộc tăng từ 96,3% lên **100%**, recall bắt buộc giữ **100%** (26/26).
-- **Lô chấm CAB-B01**: report tăng từ 70 lên 72 cờ (+3 cờ đúng, −1 cờ nhầm):
-  - `tran.thi.binh_dms03.mp4` · `file` · `danh_tinh_ten_nang_cao` (I-040)
-  - `cab_2078.mp4` · `ghi_chu` · `danh_tinh_gps_nang_cao` (I-039)
-  - `cab_2276.mp4` · `ghi_chu` · `danh_tinh_bien_so` (I-041)
-  - không còn cờ `danh_tinh` cho `cab_2019.mp4` ("GPS tắt khi thu").
-  Cả 3 cờ mới đã mở `manifest.csv` để xác nhận là lỗi thật.
+### Trên lô luyện CAB-L01 (`cham_report.py`)
+3 lỗi bắt buộc của TODO-5 đều trúng, không có cờ nhầm bắt buộc:
+`cab_9002` 160-190 (`dao_trai_phai`), `cab_9003` 40-49 (`trung_point_id`), `cab_9003` 300-310 (`occ_va_out`).
 
-### Giới hạn còn lại
-- Danh sách họ cố định 26 họ; tên có dấu tiếng Việt hoặc họ hiếm sẽ lọt.
-- Toạ độ dạng độ-phút-giây (`21°01'42"N`) và địa chỉ chữ chưa được bắt.
-- Biển số chỉ hai dạng nêu trên; biển xe máy hoặc biển nước ngoài sẽ lọt.
+## 3. Chỗ phải sửa code AI viết
+
+**Đã sửa thật sau khi chạy thử (phần (+) vị trí Bài 3):**
+- `nhay_diem` bản đầu ra 12 cờ trên lô luyện: nhảy đi rồi nhảy về bị báo 2 lần, và đoạn đảo trái/phải bị báo thêm.
+  Đã gộp "đi và về" thành một đoạn và bỏ qua frame đã bị `dao_trai_phai`; còn 2 cờ, vẫn trúng đáp án `cab_9001` frame 150.
+- `thu_tu_doc` bản đầu ra 67 cờ lẻ (mỗi frame một cờ) trên lô B01; gộp theo đoạn bằng `gop_frame()` còn 1 cờ.
+
+**Bẫy đã đưa vào prompt/code từ đầu (không phải lỗi sửa lại):**
+- Không dùng `diem_dung_duoc()` cho `occ_va_out` và `thieu_skeleton`: hàm đó đã lọc bỏ điểm outside nên mất đúng điểm cần cờ.
+- Điểm outside không có x phải bỏ khỏi x trung bình của `dao_trai_phai`.
+- `thieu_skeleton` gộp đoạn theo (clip, skeleton), các mã khác theo clip.

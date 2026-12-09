@@ -1,4 +1,4 @@
-"""Ca thử cho quy tắc danh tính nâng cao (ket-qua/prompt_ai.md): 5 dòng SAI phải ra đủ 5 cờ, 5 dòng ĐÚNG ra 0 cờ.
+"""Ca thử cho quy tắc danh tính nâng cao (tuychon_danh_tinh_nang_cao): 5 dòng SAI phải ra đủ 5 cờ, 5 dòng ĐÚNG ra 0 cờ.
 
 Chạy: python tests/test_danh_tinh_nang_cao.py
 Dữ liệu là tên và toạ độ bịa, đã giả danh hoá; không lấy từ người thật.

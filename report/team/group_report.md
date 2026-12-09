@@ -13,7 +13,7 @@ Trên lô luyện CAB-L01 cùng script đạt precision bắt buộc 100%, recal
 | OMS (Bài 1, 2, 4) | 40 ảnh / 264 nhãn COCO, 1 632 dòng pose | 22 | 11 |
 | **Tổng** | | **72** | **51** |
 
-Quy tắc chạy: TODO-1 đến TODO-7 đầy đủ, cộng các quy tắc nâng cao MAR/kịch bản, OMS nâng cao, vị trí Bài 3 và danh tính nâng cao (tên chữ thường, toạ độ không chữ GPS, biển số; quy tắc viết nhờ AI, xem `ket-qua/prompt_ai.md`).
+Quy tắc chạy: TODO-1 đến TODO-7 đầy đủ, cộng các quy tắc nâng cao MAR/kịch bản, OMS nâng cao, vị trí Bài 3 và danh tính nâng cao (tên chữ thường, toạ độ không chữ GPS, biển số; ca thử 5 sai / 5 đúng trong `tests/test_danh_tinh_nang_cao.py`). Quy tắc nhờ AI nộp chấm là TODO-5 trong `ket-qua/prompt_ai.md`.
 
 ## 2. Người xem gì
 - Đã mở ảnh/video hoặc bảng hồ sơ: **41 dòng issue** trong `ket-qua/issue_list.csv`.

@@ -480,7 +480,7 @@ RE_BIEN_SO = re.compile(r"\b\d{2}[A-Z]{1,2}\d?-\d{3}\.\d{2}\b|\b\d{2}[A-Z]{1,2}\
 def tuychon_danh_tinh_nang_cao(L):
     """(+) Bắt cả 'tran.thi.binh_...' (họ phổ biến, chữ thường), toạ độ không có chữ GPS,
     biển số kiểu 30A-512.34. Và đừng cờ 'GPS tắt' — không có toạ độ thì không lộ vị trí.
-    Quy tắc viết nhờ AI, xem ket-qua/prompt_ai.md; ca thử ở tests/test_danh_tinh_nang_cao.py."""
+    Ca thử 5 sai / 5 đúng ở tests/test_danh_tinh_nang_cao.py."""
     for r in L["manifest"]:
         f, gc = r["file"], r["ghi_chu"]
         if RE_TEN.search(f) and not RE_TEN_CO_BAN.search(f):
