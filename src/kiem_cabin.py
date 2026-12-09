@@ -86,9 +86,10 @@ def diem_dung_duoc(L, clip, frame):
 # =====================================================================
 def hoso_danh_tinh_co_ban(L):
     """Video Day 23 · chặng 2: check_danh_tinh.py. Chỉ bắt dạng Ho_Ten và chữ GPS."""
-    bt = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+|GPS|gps")
+    bt = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+")
     for r in L["manifest"]:
-        if bt.search(r["file"] + " " + r["ghi_chu"]):
+        gps = re.search(r"GPS|gps", r["ghi_chu"]) and RE_TOA_DO.search(r["ghi_chu"])
+        if bt.search(r["file"] + " " + r["ghi_chu"]) or gps:
             flag("hoso", r["file"], "file+ghi_chu", "danh_tinh", "cao", "Ô 2", "DANH TINH")
 
 def hoso_thieu_phieu_co_ban(L):
@@ -469,10 +470,25 @@ def todo7_bai4_pose(L):
 # =====================================================================
 # TUỲ CHỌN (+)
 # =====================================================================
+HO_PHO_BIEN = ("nguyen|tran|le|pham|hoang|huynh|phan|vu|vo|dang|bui|do|ho|ngo|duong|ly|"
+               "trinh|dinh|mai|cao|ta|truong|lam|luong|doan|chu")
+RE_TEN_CO_BAN = re.compile(r"[A-Z][a-z]+_[A-Z][a-z]+")
+RE_TEN = re.compile(rf"(?i)(?:^|[^a-z])(?:{HO_PHO_BIEN})[._][a-z]+[._][a-z]+(?=[._-])")
+RE_TOA_DO = re.compile(r"-?\d{1,3}\.\d{3,}\s*,\s*-?\d{1,3}\.\d{3,}")
+RE_BIEN_SO = re.compile(r"\b\d{2}[A-Z]{1,2}\d?-\d{3}\.\d{2}\b|\b\d{2}[A-Z]{1,2}\d?-\d{4,5}\b")
+
 def tuychon_danh_tinh_nang_cao(L):
     """(+) Bắt cả 'tran.thi.binh_...' (họ phổ biến, chữ thường), toạ độ không có chữ GPS,
-    biển số kiểu 30A-512.34. Và đừng cờ 'GPS tắt' — không có toạ độ thì không lộ vị trí."""
-    pass
+    biển số kiểu 30A-512.34. Và đừng cờ 'GPS tắt' — không có toạ độ thì không lộ vị trí.
+    Ca thử 5 sai / 5 đúng ở tests/test_danh_tinh_nang_cao.py."""
+    for r in L["manifest"]:
+        f, gc = r["file"], r["ghi_chu"]
+        if RE_TEN.search(f) and not RE_TEN_CO_BAN.search(f):
+            flag("hoso", f, "file", "danh_tinh_ten_nang_cao", "cao", "Ô 2", "tên người dạng chữ thường / dấu chấm")
+        if RE_TOA_DO.search(gc) and not re.search(r"GPS|gps", gc):
+            flag("hoso", f, "ghi_chu", "danh_tinh_gps_nang_cao", "cao", "Ô 2", "toạ độ không kèm chữ GPS")
+        if RE_BIEN_SO.search(f + " " + gc):
+            flag("hoso", f, "ghi_chu", "danh_tinh_bien_so", "cao", "Ô 2", "biển số xe trong ghi_chu")
 
 def tuychon_dms_mar_kich_ban(L):
     """(+) MAR (môi trong 42/46, 44/48) cao >= 10 frame mà mouth không phải yawn; số sự kiện
