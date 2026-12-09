@@ -1,0 +1,15 @@
+ma_issue,phan,doi_tuong,vi_tri,anh_cat_hoac_toa_do,bai_phien_ban_dieu_khoan,quyet_dinh,viec_can_lam,nguoi_xu_ly,quy_tac_script,ghi_chu
+KH-01,oms,17,ann=117,ket-qua/issue/oms_0017_ann.png,Bài 2 · Day22-OMS · chỉ tô pixel nhìn thấy,loi_that,gán mặt nạ part=diagonal cho S2 (dây chéo thấy rõ trong ảnh),Khải Hưng,thieu_mat_na,person 117 belt=fastened nhưng ghế S2 chỉ có mặt nạ lap
+KH-02,oms,19,ann=131;132,ket-qua/issue/oms_0019_ann.png,Bài 2 · Day22-OMS · chỉ tô pixel nhìn thấy,loi_that,xóa một trong hai mặt nạ lap S1 trùng nhau,Khải Hưng,mat_na_trung,trùng 92% diện tích mặt nạ nhỏ hơn
+KH-03,oms,21,ann=146;145,ket-qua/issue/oms_0021_ann.png,Bài 2 · Day22-OMS · chỉ tô pixel nhìn thấy,loi_that,cắt vùng cổ tay (điểm 10) khỏi mặt nạ diagonal S1,Khải Hưng,mat_na_phu_tay,mặt nạ dây chéo phủ bàn tay person 145
+KH-04,oms,3,ann=15;18,ket-qua/issue/oms_0003_ann.png,Bài 1 · Day22-OMS · seat/age/belt,loi_that,sửa seat của ann 18 từ S5 về S4,Khải Hưng,trung_ghe,"hai người lớn cùng S5, người thứ hai thực tế ngồi S4 (dây diagonal S4)"
+KH-05,oms,9,ann=51,ket-qua/issue/oms_0009_ann.png,Bài 1 · Day22-OMS · seat/age/belt,loi_that,sửa age=adult cho người ngồi ghế lái,Khải Hưng,tre_ghe_lai,hình người lớn ở S1 bị gán age=child
+KH-06,oms,12,ann=85,ket-qua/issue/oms_0012_ann.png,Bài 1 · Day22-OMS · seat/age/belt,loi_that,bổ sung belt=fastened (thấy dây chéo + dây ngang S2),Khải Hưng,thieu_thuoc_tinh,person S2 thiếu belt
+KH-07,oms,15,ann=107;106,ket-qua/issue/oms_0015_ann.png,Bài 1 · Day22-OMS · seat/age/belt,loi_that,sửa seat của trẻ 107 từ S5 về S4 (đang nằm trong child_seat S4),Khải Hưng,ghe_tre_lech,trẻ trong ghế trẻ em S4 bị gán seat=S5
+KH-08,oms,33,ann=219,ket-qua/issue/oms_0033_ann.png,Bài 1 · Day22-OMS · seat/age/belt,loi_that,"sửa belt=unknown (ngực bị che, hai vai không Visible)",Khải Hưng,belt_khong_can_cu,belt=fastened không có căn cứ
+KH-09,oms,38,ann=246,ket-qua/issue/oms_0038_ann.png,Bài 1 · Day22-OMS · seat/age/belt · theo hông,loi_that,sửa seat S4 -> S3 (hông và dây diagonal S3),Khải Hưng,seat_theo_hong,"seat tính theo hông, không theo đầu"
+KH-10,oms,36,ann=237,ket-qua/issue/oms_0036_ann.png,Bài 1 · Day22-OMS · seat/age/belt,loi_that,"gán thêm person age=child, seat=S3 cho trẻ trong ghế",Khải Hưng,ghe_tre_khong_tre,child_seat S3 có trẻ nhìn thấy nhưng thiếu nhãn person
+KH-11,oms,10,ann=63,ket-qua/issue/oms_0010_ann.png,Bài 1 · Day22-OMS · seat/age/belt,hop_le,giữ nguyên,Khải Hưng,ghe_tre_khong_tre,ghế trẻ em S3 thực sự trống
+KH-12,oms,18,ann=128,ket-qua/issue/oms_0018_ann.png,Bài 1 · Day22-OMS · seat/age/belt,hop_le,giữ nguyên,Khải Hưng,ghe_tre_khong_tre,ghế trẻ em S5 thực sự trống
+KH-13,oms,37,ann=242,ket-qua/issue/oms_0037_ann.png,Bài 1 · Day22-OMS · seat/age/belt,hop_le,giữ nguyên,Khải Hưng,ghe_tre_khong_tre,ghế trẻ em S4 thực sự trống
+KH-14,oms,39,ann=257,ket-qua/issue/oms_0039_ann.png,Bài 1 · Day22-OMS · seat/age/belt,hop_le,giữ nguyên,Khải Hưng,ghe_tre_khong_tre,ghế trẻ em S4 trống; trẻ ở S3 đã có nhãn
