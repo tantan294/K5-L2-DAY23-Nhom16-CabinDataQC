@@ -1,5 +1,4 @@
 phan,doi_tuong,vi_tri,quy_tac,muc,bai,chi_tiet
-hoso,cab_2019.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
 hoso,Nguyen_Van_An_ngap.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
 hoso,cab_2252.mp4,file+ghi_chu,danh_tinh,cao,Ô 2,DANH TINH
 dms,cab_1002,120-269,end_nho_hon_start,cao,DMS,dòng 4: end < start
@@ -51,6 +50,9 @@ oms,23,ann=160,pose_dao_lr,cao,Bài 4,x(13) >= x(12): L/R đảo theo ảnh
 oms,26,ann=180,pose_occ_out,cao,Bài 4,điểm [14] vừa Occluded vừa Outside
 oms,28,ann=194,pose_thieu_scope,cao,Bài 4,"chỉ 5 điểm Visible, scope trống"
 oms,31,ann=206,thieu_pose,cao,Bài 4,person không có skeleton
+hoso,cab_2078.mp4,ghi_chu,danh_tinh_gps_nang_cao,cao,Ô 2,toạ độ không kèm chữ GPS
+hoso,tran.thi.binh_dms03.mp4,file,danh_tinh_ten_nang_cao,cao,Ô 2,tên người dạng chữ thường / dấu chấm
+hoso,cab_2276.mp4,ghi_chu,danh_tinh_bien_so,cao,Ô 2,biển số xe trong ghi_chu
 dms,cab_1008,125-175,mar_vs_nhan,tb,DMS × Bài 3,MAR >= 0.55 (max=1.09) liên tục 51 frame nhưng mouth != yawn
 dms,cab_1003,,lech_kich_ban,thap,DMS,kịch bản DMS-03: eyes_closed: gán 1 != kỳ vọng 2
 dms,cab_1007,,lech_kich_ban,thap,DMS,kịch bản DMS-07: eyes_closed: gán 2 != kỳ vọng 1
