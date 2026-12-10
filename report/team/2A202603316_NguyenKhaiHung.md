@@ -11,8 +11,22 @@
   mặt nạ diagonal cùng ghế, vẽ polygon bằng PIL rồi kiểm pixel), `mat_na_trung` (hai mặt nạ trùng >30% diện tích mặt nạ nhỏ hơn).
 - Lô luyện CAB-L01: bắt đúng ảnh 8 ann=43 (`thieu_mat_na`) và ảnh 9 ann=49;48 (`mat_na_phu_tay`), không có cờ nhầm ở phần bắt buộc này.
 - Viết phần (+) `tuychon_oms_nang_cao`: `seat_theo_hong`, `belt_khong_can_cu`, `ghe_tre_lech`, `ghe_tre_khong_tre`.
-- Xác nhận cờ OMS mức cao trên CAB-B01 (ảnh 3, 9, 12, 17, 19, 21) và một số cờ mức thấp/trung bình: các dòng KH-01…KH-14
-  (`ket-qua/issue_khai_hung.csv`, ảnh trong `ket-qua/issue/`), gồm 10 lỗi thật và 4 ca hợp lệ (ghế trẻ em trống).
+- Xác nhận cờ OMS trên CAB-B01: các dòng I-010 đến I-018 và I-023 đến I-027 trong `ket-qua/issue_list.csv`
+  (ảnh trong `ket-qua/issue/`), gồm 10 lỗi thật và 4 ca hợp lệ (ghế trẻ em trống). Trong đó có 6 cờ mức cao ở ảnh
+  3, 9, 12, 17, 19, 21; 5 cờ mức cao còn lại là cờ pose ở I-019 đến I-022.
+
+## Kiểm chéo TODO-7 (Bùi Sỹ Tùng)
+
+Tôi đọc hàm `todo7_bai4_pose` và mở 4 ảnh của các cờ pose mức cao. Cả 4 cờ đều là lỗi thật:
+
+- I-019, ảnh 23 ann=160: vai và hông đảo trái/phải theo ảnh (điểm 7 nằm bên phải điểm 6).
+- I-020, ảnh 26 ann=180: điểm 14 vừa Occluded vừa Outside.
+- I-021, ảnh 28 ann=194: thân bị che, chỉ còn 5 điểm Visible nhưng scope để trống.
+- I-022, ảnh 31 ann=206: người ngồi S3 thấy rõ trong ảnh nhưng không có skeleton.
+
+Nhận xét: quy tắc bám đúng guideline và không kiểm cổ tay nên không cờ nhầm ca khoanh tay. Hạn chế: `pose_dao_lr` chỉ so
+cặp vai và hông, nên nếu chỉ đảo khuỷu, cổ tay, gối hoặc cổ chân thì không bị cờ. Ảnh đảo cả vai lẫn hông sẽ ra hai cờ
+cho cùng một người.
 
 ## Điều rút ra
 
